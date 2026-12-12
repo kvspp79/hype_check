@@ -158,7 +158,7 @@ The test period includes multiple market environments, including the 2020 market
 |---|---:|---:|---|
 | Keyword parser (offline) | 100.0% (50/50) | 100.0% (50/50) | Regex and keyword rules |
 | Naive baseline | 54.0% (27/50) | 54.0% (27/50) | Detects the presence of "average" |
-| Gemini parser | Not evaluated | Not evaluated | No cached evaluation results available |
+
 
 The current keyword parser successfully classified all 50 claims in its initial test dataset.
 
