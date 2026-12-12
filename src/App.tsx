@@ -31,14 +31,14 @@ interface ServerStatus {
   dataError: string | null;
 }
 
-const VALID_ROUTES = new Set<PageRoute>(['home', 'result', 'reviewer']);
+const URL_ROUTES = new Set<PageRoute>(['home', 'reviewer']);
 
 function resolveRouteFromLocation(): PageRoute {
   const hash = window.location.hash.replace(/^#\/?/, '').trim();
   const path = window.location.pathname.replace(/^\/+|\/+$/g, '').trim();
   const raw = hash || path;
   if (!raw) return 'home';
-  if (VALID_ROUTES.has(raw as PageRoute)) {
+  if (URL_ROUTES.has(raw as PageRoute)) {
     return raw as PageRoute;
   }
   return 'home';
@@ -93,17 +93,24 @@ export default function App() {
 
   const navigate = useCallback((next: PageRoute) => {
     setRoute(next);
-    window.location.hash = next === 'home' ? '' : `#${next}`;
+    window.location.hash = next === 'reviewer' ? '#reviewer' : '';
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
   useEffect(() => {
-    // Normalize any stale/unknown URL hash cleanly back to root so users never hit a dead route
+    // Normalize any stale/unknown URL hash (including #result on refresh) cleanly back to root
     const hash = window.location.hash.replace(/^#\/?/, '').trim();
-    if (hash && !VALID_ROUTES.has(hash as PageRoute)) {
+    if (hash && !URL_ROUTES.has(hash as PageRoute)) {
       window.history.replaceState(null, '', window.location.pathname || '/');
     }
-    const onHashChange = () => setRoute(resolveRouteFromLocation());
+    const onHashChange = () => {
+      const hashNow = window.location.hash.replace(/^#\/?/, '').trim();
+      if (hashNow === 'reviewer') {
+        setRoute('reviewer');
+      } else {
+        setRoute((prev) => (prev === 'reviewer' ? 'home' : prev));
+      }
+    };
     window.addEventListener('hashchange', onHashChange);
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
@@ -305,7 +312,7 @@ export default function App() {
       />
 
       <main className="flex-1 bg-halftone">
-        {route === 'home' && (
+        {(route === 'home' || (route === 'result' && !parseResult)) && (
           <HomePage
             claimText={claimText}
             onClaimTextChange={setClaimText}
@@ -322,7 +329,7 @@ export default function App() {
           />
         )}
 
-        {route === 'result' && (
+        {route === 'result' && parseResult && (
           <ResultPage
             claimText={claimText}
             parseResult={parseResult}

@@ -20,6 +20,7 @@ function detectSoftwareOrNoWebGL(): { ok: boolean; isSoftware: boolean } {
       rendererStr = String(gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL) ?? '');
     }
     const isSoftware = /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(rendererStr);
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
     return { ok: true, isSoftware };
   } catch {
     return { ok: false, isSoftware: true };
@@ -274,29 +275,65 @@ const Hero3D: React.FC<Hero3DProps> = ({ reduceMotion, darkMode }) => {
     };
     window.addEventListener('resize', onResize);
 
-    const clock = new THREE.Clock();
+    const timer = new THREE.Timer();
+    timer.connect(document);
     let frameId = 0;
+    let disposed = false;
+
+    const afterDraw = (cb: () => void) => {
+      const gl = renderer.getContext() as WebGL2RenderingContext;
+      if (!('fenceSync' in gl)) {
+        frameId = window.setTimeout(cb, 80);
+        return;
+      }
+      const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+      gl.flush();
+      const poll = () => {
+        if (disposed) {
+          if (sync) gl.deleteSync(sync);
+          return;
+        }
+        const state = sync && gl.getSyncParameter(sync, gl.SYNC_STATUS);
+        if (state === gl.UNSIGNALED) {
+          frameId = window.setTimeout(poll, 5);
+        } else {
+          if (sync) gl.deleteSync(sync);
+          frameId = window.setTimeout(cb, 80);
+        }
+      };
+      frameId = window.setTimeout(poll, 5);
+    };
 
     const animate = () => {
-      frameId = requestAnimationFrame(animate);
-      const t = clock.getElapsedTime();
+      if (disposed) return;
+      timer.update();
+      const t = timer.getElapsed();
+      const delta = Math.min(timer.getDelta(), 0.1);
 
-      // Smooth pointer parallax
+      // Smooth pointer parallax with frame-rate independent damping
       const targetRotY = pointer.x * 0.28 + Math.sin(t * 0.35) * 0.08;
       const targetRotX = pointer.y * 0.14 + 0.08;
-      group.rotation.y += (targetRotY - group.rotation.y) * 0.06;
-      group.rotation.x += (targetRotX - group.rotation.x) * 0.06;
+      group.rotation.y = THREE.MathUtils.damp(group.rotation.y, targetRotY, 4.5, delta);
+      group.rotation.x = THREE.MathUtils.damp(group.rotation.x, targetRotX, 4.5, delta);
 
       for (const c of candles) {
         c.mesh.position.y = c.baseY + Math.sin(t * 1.1 + c.phase) * 0.08;
       }
 
       renderer.render(scene, camera);
+      if (caps.isSoftware) {
+        afterDraw(animate);
+      } else {
+        frameId = requestAnimationFrame(animate);
+      }
     };
     animate();
 
     return () => {
+      disposed = true;
       cancelAnimationFrame(frameId);
+      window.clearTimeout(frameId);
+      timer.dispose();
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('resize', onResize);
       for (const d of disposables) {

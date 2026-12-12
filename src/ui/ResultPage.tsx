@@ -143,23 +143,7 @@ export const ResultPage: React.FC<ResultPageProps> = ({
   const animWin = useCountUp((report?.stressTest.vsSpy.winRate ?? 0) * 100, reduceMotion);
 
   if (!parseResult) {
-    return (
-      <div className="max-w-3xl mx-auto px-4 py-16 text-center space-y-4">
-        <LensMascot mood="idle" size={84} className="mx-auto" />
-        <h1 className="font-display text-2xl">No claim tested yet</h1>
-        <p className="text-sm text-[var(--hc-muted)]">
-          Head back to the home page and paste an investing claim to run a deterministic backtest.
-        </p>
-        <button
-          type="button"
-          onClick={onBackHome}
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[var(--hc-mint)] text-[#0B0F1A] font-semibold text-sm cursor-pointer"
-        >
-          <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-          Go to Home
-        </button>
-      </div>
-    );
+    return null;
   }
 
   const toggleDraftAsset = (sym: AssetSymbol) => {
