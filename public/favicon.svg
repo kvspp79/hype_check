@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Hype Check logo">
+  <rect width="32" height="32" rx="7" fill="#0B0F1A"/>
+  <circle cx="14" cy="14" r="9" fill="#121829" stroke="#F2F5FF" stroke-width="2.2"/>
+  <path d="M9.5 16.5 L12.5 13.5 L14.8 15.2 L18.5 10.5" fill="none" stroke="#3CF2B0" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M16.2 10.5 H18.8 V13.1" fill="none" stroke="#3CF2B0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="20.6" y1="20.6" x2="27.2" y2="27.2" stroke="#3CF2B0" stroke-width="3.2" stroke-linecap="round"/>
+</svg>

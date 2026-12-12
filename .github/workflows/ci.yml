@@ -1,0 +1,38 @@
+name: Hype Check CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Type-check
+        run: npm run lint
+
+      - name: Run unit tests (offline mode)
+        env:
+          GEMINI_API_KEY: ''
+        run: npm test
+
+      - name: Run deterministic evaluation (offline mode)
+        env:
+          GEMINI_API_KEY: ''
+        run: npm run evaluate
+
+      - name: Build production bundle
+        run: npm run build

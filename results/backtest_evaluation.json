@@ -1,0 +1,125 @@
+{
+  "generatedFrom": {
+    "pricesFile": "data/prices.csv",
+    "claimsFile": "data/claims_labeled.csv",
+    "period": "2015-01-01 to 2025-12-31 (Test)",
+    "costBps": 5,
+    "cashRatePct": 0,
+    "totalClaims": 50
+  },
+  "strategies": [
+    {
+      "name": "SPY 200-day SMA Trend",
+      "ruleType": "trend",
+      "assets": [
+        "SPY"
+      ],
+      "cagrPct": 8.6,
+      "totalReturnPct": 146.6,
+      "volatilityPct": 11.8,
+      "sharpe": 0.75,
+      "maxDrawdownPct": -24.2,
+      "trades": 60,
+      "spyCagrPct": 13.4,
+      "eqCagrPct": 13.4,
+      "sixtyFortyCagrPct": 8.9,
+      "spyRollingWinRatePct": 0,
+      "medianDiffVsSpyPct": -33.4,
+      "worstWindowDrawdownPct": -24.2,
+      "verdict": "Didn't hold up",
+      "loweredDrawdownButLoweredReturn": true
+    },
+    {
+      "name": "QQQ 200-day SMA Trend",
+      "ruleType": "trend",
+      "assets": [
+        "QQQ"
+      ],
+      "cagrPct": 13.6,
+      "totalReturnPct": 306.2,
+      "volatilityPct": 16.5,
+      "sharpe": 0.86,
+      "maxDrawdownPct": -25.8,
+      "trades": 56,
+      "spyCagrPct": 13.4,
+      "eqCagrPct": 18.5,
+      "sixtyFortyCagrPct": 8.9,
+      "spyRollingWinRatePct": 84.7,
+      "medianDiffVsSpyPct": 13.8,
+      "worstWindowDrawdownPct": -25.8,
+      "verdict": "Mixed",
+      "loweredDrawdownButLoweredReturn": false
+    },
+    {
+      "name": "Monthly Rebalance (SPY/AGG/GLD)",
+      "ruleType": "rebalance",
+      "assets": [
+        "SPY",
+        "AGG",
+        "GLD"
+      ],
+      "cagrPct": 9.4,
+      "totalReturnPct": 169.8,
+      "volatilityPct": 8.4,
+      "sharpe": 1.11,
+      "maxDrawdownPct": -16.5,
+      "trades": 131,
+      "spyCagrPct": 13.4,
+      "eqCagrPct": 10.2,
+      "sixtyFortyCagrPct": 8.9,
+      "spyRollingWinRatePct": 0,
+      "medianDiffVsSpyPct": -41.6,
+      "worstWindowDrawdownPct": -16.5,
+      "verdict": "Mixed",
+      "loweredDrawdownButLoweredReturn": true
+    },
+    {
+      "name": "Monthly Rebalance (All 6 ETFs)",
+      "ruleType": "rebalance",
+      "assets": [
+        "SPY",
+        "QQQ",
+        "AGG",
+        "GLD",
+        "EFA",
+        "VNQ"
+      ],
+      "cagrPct": 10.1,
+      "totalReturnPct": 188.5,
+      "volatilityPct": 12.2,
+      "sharpe": 0.85,
+      "maxDrawdownPct": -24.1,
+      "trades": 131,
+      "spyCagrPct": 13.4,
+      "eqCagrPct": 11.1,
+      "sixtyFortyCagrPct": 8.9,
+      "spyRollingWinRatePct": 0,
+      "medianDiffVsSpyPct": -33.1,
+      "worstWindowDrawdownPct": -24.1,
+      "verdict": "Mixed",
+      "loweredDrawdownButLoweredReturn": true
+    },
+    {
+      "name": "Fixed Mix 60/40 (SPY/AGG)",
+      "ruleType": "fixed_mix",
+      "assets": [
+        "SPY",
+        "AGG"
+      ],
+      "cagrPct": 8.9,
+      "totalReturnPct": 156.4,
+      "volatilityPct": 10.9,
+      "sharpe": 0.84,
+      "maxDrawdownPct": -21.5,
+      "trades": 131,
+      "spyCagrPct": 13.4,
+      "eqCagrPct": 9.1,
+      "sixtyFortyCagrPct": 8.9,
+      "spyRollingWinRatePct": 0,
+      "medianDiffVsSpyPct": -40.3,
+      "worstWindowDrawdownPct": -21.5,
+      "verdict": "Mixed",
+      "loweredDrawdownButLoweredReturn": true
+    }
+  ]
+}

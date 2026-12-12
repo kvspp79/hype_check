@@ -1,0 +1,23 @@
+{
+  "ruleBased": {
+    "tp": 22,
+    "fp": 0,
+    "tn": 28,
+    "fn": 0,
+    "precisionPct": 100,
+    "recallPct": 100,
+    "f1Pct": 100,
+    "accuracyPct": 100
+  },
+  "naiveBaseline": {
+    "description": "Flags claim only if the word \"guaranteed\" appears",
+    "tp": 5,
+    "fp": 0,
+    "tn": 28,
+    "fn": 17,
+    "precisionPct": 100,
+    "recallPct": 22.7,
+    "f1Pct": 37,
+    "accuracyPct": 66
+  }
+}

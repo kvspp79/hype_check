@@ -1,0 +1,6 @@
+{
+  "name": "Hype Check",
+  "description": "Paste an investing claim. See if it holds up. Educational backtesting and consumer-protection claim-screening tool.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

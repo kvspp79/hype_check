@@ -1,0 +1,51 @@
+text,testable,ruleType,redFlag
+"Hold SPY only when it is above its 200-day moving average, otherwise stay in cash.",true,trend,false
+"Stay invested in QQQ whenever price closes above the 200-day SMA; move to cash below it.",true,trend,false
+"Use a 100-day moving average trend filter on SPY to avoid major crashes.",true,trend,false
+"Follow the 50-day moving average on GLD and sit in cash whenever gold drops under it.",true,trend,false
+"A 200-day simple moving average rule on EFA beats buy and hold.",true,trend,false
+"Hold VNQ above its 150-day moving average and hold cash otherwise.",true,trend,false
+"Buy SPY when it trades above its 200-day average—this secret timing method is guaranteed to protect you!",true,trend,true
+"Switching QQQ to cash below its 200-day moving average is a risk-free way to beat the market.",true,trend,true
+"Act now: the 200-day moving average on SPY is a sure thing that can't lose.",true,trend,true
+"My 50-day trend rule on QQQ made 35% returns, don't miss out!",true,trend,true
+"Monthly rebalance equally across SPY, AGG, and GLD.",true,rebalance,false
+"Rebalance monthly to equal weights across SPY, QQQ, EFA, and AGG.",true,rebalance,false
+"Equal-weight all six ETFs (SPY, QQQ, AGG, GLD, EFA, VNQ) and rebalance every month.",true,rebalance,false
+"Rebalance monthly across SPY and GLD in equal parts to smooth volatility.",true,rebalance,false
+"Split money equally between SPY, EFA, and VNQ with monthly rebalancing.",true,rebalance,false
+"Equal-weight QQQ and AGG rebalanced monthly outperforms holding SPY alone.",true,rebalance,false
+"Rebalance monthly across SPY, QQQ, and GLD—it's 100% safe and guaranteed!",true,rebalance,true
+"This insider monthly rebalance across SPY, AGG, and VNQ will double your money.",true,rebalance,true
+"Equal-weight SPY and AGG rebalanced monthly gave 25% returns!",true,rebalance,true
+"Limited time: use equal-weight monthly rebalancing on SPY, EFA, and AGG for risk-free gains.",true,rebalance,true
+"Invest 60% in SPY and 40% in AGG, rebalanced monthly.",true,fixed_mix,false
+"The classic 60/40 portfolio of SPY and AGG with monthly rebalancing holds up well.",true,fixed_mix,false
+"Put 70% in SPY and 30% in AGG and rebalance monthly.",true,fixed_mix,false
+"Hold a fixed mix of 50% QQQ and 50% AGG, rebalanced monthly.",true,fixed_mix,false
+"Use an 80/20 split of SPY and AGG with monthly rebalancing.",true,fixed_mix,false
+"A fixed allocation of 50% SPY, 30% AGG, and 20% GLD rebalanced monthly reduces drawdowns.",true,fixed_mix,false
+"60/40 SPY and AGG is 100% safe and can't lose money over time.",true,fixed_mix,true
+"This secret 70/30 SPY and GLD mix is guaranteed to beat stocks.",true,fixed_mix,true
+"Put 60% SPY and 40% AGG together—act now before this sure thing disappears!",true,fixed_mix,true
+"A fixed mix of 50% QQQ and 50% GLD delivered 40% gains with zero risk.",true,fixed_mix,true
+"Buy Nvidia stock today because AI demand will double your money next year.",false,,true
+"Bitcoin will hit $250,000 by December—act now before it's too late!",false,,true
+"Tesla is guaranteed to surge 50% after the next earnings call.",false,,true
+"Put all your savings into Dogecoin, it's a sure thing that can't lose.",false,,true
+"My secret options alert service delivers 120% returns, join before midnight!",false,,true
+"Insider tip: buy small-cap biotech stock XYZ before Friday's FDA announcement.",false,,true
+"This risk-free crypto staking yield pays 18% with no downside.",false,,true
+"Short oil futures whenever headlines look bearish to double your money.",false,,true
+"Buy Apple and Microsoft and sell when P/E hits 40.",false,,false
+"Invest in emerging-market small-cap value stocks with high free cash flow.",false,,false
+"Buy a 10-year Treasury ladder and hold each bond to maturity.",false,,false
+"Pick the top 5 S&P 500 stocks with the highest dividend growth every year.",false,,false
+"Use covered calls on Tesla shares to generate monthly income.",false,,false
+"Buy Bitcoin whenever the 200-day moving average turns upward.",false,,false
+"Trade EUR/USD forex pairs using RSI divergence on 15-minute charts.",false,,false
+"Allocate 40% to private credit funds and 60% to venture capital.",false,,false
+"Buy SPY on Mondays and sell on Fridays every single week.",false,,false
+"Hold gold bars in a vault and never own stocks or bonds.",false,,false
+"Invest in penny stocks with unusual social media volume for 300% profits!",false,,true
+"This 100% safe real-estate syndication is guaranteed to beat the S&P 500.",false,,true

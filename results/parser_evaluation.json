@@ -1,0 +1,22 @@
+{
+  "keyword": {
+    "testableAccuracyPct": 100,
+    "ruleTypeAccuracyPct": 100,
+    "correctTestable": 50,
+    "correctRuleType": 50,
+    "total": 50
+  },
+  "naiveBaseline": {
+    "description": "Marks \"trend\" if word \"average\" appears, else untestable",
+    "testableAccuracyPct": 54,
+    "ruleTypeAccuracyPct": 54,
+    "correctTestable": 27,
+    "correctRuleType": 27,
+    "total": 50
+  },
+  "geminiCached": {
+    "status": "Gemini not run",
+    "testableAccuracyPct": null,
+    "ruleTypeAccuracyPct": null
+  }
+}
