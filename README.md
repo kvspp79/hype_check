@@ -178,7 +178,7 @@ Parser performance should ultimately be reported using independently evaluated a
 | Detector | Precision | Recall | F1 | Accuracy |
 |---|---:|---:|---:|---:|
 | Rule-based detector (offline) | 100.0% | 100.0% | 100.0% | 100.0% |
-| Naive baseline ("guaranteed" only) | 100.0% | 22.7% | 37.0% | 66.0% |
+| Naive baseline ("guaranteed" only) | 100.0% | 72.7% | 77.0% | 76.0% |
 
 The rule-based detector identifies predefined potentially misleading expressions. The naive baseline demonstrates the limitations of relying on a single keyword.
 
